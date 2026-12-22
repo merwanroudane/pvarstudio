@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.venv/
+.streamlit/secrets.toml
+HANDOFF.md
+tests/ref/*.log
+tests/ref/*.Rout
+tests/ref/status.txt
+tests/ref/run_all.sh

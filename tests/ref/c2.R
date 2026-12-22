@@ -1,0 +1,5 @@
+suppressMessages(library(pvars)); set.seed(2); w<-function(n,x) {x<-as.matrix(x); write.table(matrix(format(as.numeric(x),digits=16,scientific=TRUE,trim=TRUE),nrow(x)),paste0("c_",n,".txt"),quote=FALSE,row.names=FALSE,col.names=FALSE)}
+data(PCAP); V3<-c("g","k","y"); ids<-levels(PCAP$id_i)[1:8]; L<-sapply(ids,function(i) ts(PCAP[PCAP$id_i==i,V3][1:60,]),simplify=FALSE); q<-function(e) suppressWarnings(suppressMessages(e)); pbapply::pboptions(type="none")
+s<-function(n,b){X<-simplify2array(lapply(b$bootstrap,function(i) as.matrix(i$irf[,-1]))); w(paste0(n,"_sd"),apply(X,1:2,sd)); w(paste0(n,"_m"),apply(X,1:2,mean)); w(paste0(n,"_t"),b$true$irf[,-1])}
+v<-q(pid.chol(pvarx.VAR(L,lags=2,type="both"))); b<-q(sboot.pmb(v,b.dim=c(3,1),n.ahead=8,n.boot=1000)); s("b1",b); cat('b1 ok\n'); b<-q(sboot.pmb(b,b.dim=c(3,1),n.ahead=8,n.boot=1000)); s("b2",b)
+cat('b2 ok\n'); e<-q(pid.chol(pvarx.VEC(L,lags=2,dim_r=1,type="Case4"))); b<-q(sboot.pmb(e,b.dim=c(5,0),n.ahead=8,n.boot=1000)); s("b3",b); cat("DONE-OK\n")

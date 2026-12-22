@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#C75B00"
+backgroundColor = "#FFFDF6"
+secondaryBackgroundColor = "#FFF3D1"
+textColor = "#3A2E1C"
+borderColor = "#F0DCA6"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFF6DC"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 400
+
+[browser]
+gatherUsageStats = false
